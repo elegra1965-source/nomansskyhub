@@ -181,6 +181,14 @@
     }
   }
 
+  // jump bar TRENDING + the Galactic Map link: land on the Trending box (tabs on phones), not the top of the page
+  function wire(target, before) {
+    function go() { if (before) before(); try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    var jb = document.querySelector('.jumpbar a[href="#trending"]');
+    if (jb) jb.addEventListener('click', function (e) { e.preventDefault(); go(); });
+    if (/^#(trending|discoveries)$/.test(window.NMS_HASH || '')) { setTimeout(go, 500); setTimeout(go, 1800); }
+  }
+
   function place(s) {
     var d = document.getElementById('discoveries'), al = document.getElementById('alliances');
     // Preferred (2026-10-19, Tony): side by side with Top surveyors inside "Charted by
@@ -200,11 +208,13 @@
       s.trLive.id = 'trending';
       pick('tr');
       window.addEventListener('hashchange', function () { if (location.hash === '#trending') pick('tr'); });
+      wire(pair, function () { pick('tr'); });
       return;
     }
     var after = d || al;
     if (after && after.parentNode) after.parentNode.insertBefore(s, after.nextSibling);
     else { var f = document.querySelector('footer'); if (f) f.parentNode.insertBefore(s, f); }
+    wire(s);
   }
 
   function run() {
