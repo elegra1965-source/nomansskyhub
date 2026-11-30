@@ -1,85 +1,33 @@
 {
-  "version": "v7.5",
-  "date": "2026-11-20",
+  "version": "v7.6",
+  "date": "2026-11-30",
   "site": "NO MAN'S SKY HUB",
   "lastToday": false,
   "items": [
     {
       "tag": "new",
       "text": {
-        "en": "Portal dialer rebuilt like the game: the ring turns to each glyph you pick, and the portal opens with a swirling centre, haze and lightning",
-        "es": "Marcador de portal rehecho como en el juego: el anillo gira hacia cada glifo que eliges y el portal se abre con un centro en remolino, bruma y relámpagos",
-        "de": "Portal-Wähler wie im Spiel neu gebaut: Der Ring dreht sich zu jedem gewählten Glyphen, und das Portal öffnet sich mit wirbelndem Zentrum, Dunst und Blitzen",
-        "nl": "Portaalkiezer opnieuw gebouwd zoals in het spel: de ring draait naar elk glyph dat je kiest en het portaal opent met een wervelend midden, nevel en bliksem",
-        "pl": "Wybierak portalu przebudowany jak w grze: pierścień obraca się do każdego wybranego glifu, a portal otwiera się wirującym środkiem, mgłą i błyskawicami",
-        "fr": "Composeur de portail refait comme dans le jeu : l'anneau tourne vers chaque glyphe choisi et le portail s'ouvre avec un centre tourbillonnant, de la brume et des éclairs",
-        "pt-BR": "Discador de portal refeito como no jogo: o anel gira até cada glifo escolhido e o portal se abre com um centro em redemoinho, névoa e relâmpagos",
-        "it": "Compositore di portali rifatto come nel gioco: l'anello ruota verso ogni glifo scelto e il portale si apre con un centro vorticoso, foschia e fulmini"
+        "en": "The portal glyph reader had got lost, so it is back at the front: the Dialer now has a Scan it tab. Drop one or many screenshots and it reads every address for you",
+        "es": "El lector de glifos de portal se había perdido, así que vuelve al frente: el Marcador ahora tiene una pestaña Escanear. Suelta una o varias capturas y lee todas las direcciones por ti",
+        "de": "Der Portalglyphen-Leser war in Vergessenheit geraten und steht jetzt wieder vorn: Der Dialer hat einen Tab „Scannen“. Wirf einen oder mehrere Screenshots hinein, und er liest alle Adressen für dich",
+        "nl": "De portaalglyph-lezer was zoekgeraakt en staat nu weer vooraan: de Dialer heeft nu een tab Scannen. Sleep een of meer screenshots erin en hij leest alle adressen voor je",
+        "pl": "Czytnik glifów portalu gdzieś zniknął, więc wraca na wierzch: Wybierak ma teraz zakładkę Skanuj. Upuść jeden lub kilka zrzutów ekranu, a odczyta wszystkie adresy",
+        "fr": "Le lecteur de glyphes de portail s'était perdu, il revient donc au premier plan : le Composeur a maintenant un onglet Scanner. Dépose une ou plusieurs captures et il lit toutes les adresses pour toi",
+        "pt-BR": "O leitor de glifos de portal tinha se perdido, então volta para a frente: o Discador agora tem uma aba Escanear. Solte uma ou várias capturas e ele lê todos os endereços para você",
+        "it": "Il lettore di glifi del portale si era perso, quindi torna in primo piano: il Compositore ha ora una scheda Scansiona. Trascina uno o più screenshot e legge tutti gli indirizzi per te"
       }
     },
     {
       "tag": "new",
       "text": {
-        "en": "Recent addresses and Favourites on the dialer: tap one to put it back on the ring. Kept on this device only",
-        "es": "Direcciones recientes y Favoritos en el marcador: toca una para volver a ponerla en el anillo. Se guardan solo en este dispositivo",
-        "de": "Zuletzt gewählte Adressen und Favoriten im Wähler: Tippe auf eine, um sie zurück auf den Ring zu legen. Nur auf diesem Gerät gespeichert",
-        "nl": "Recente adressen en Favorieten in de kiezer: tik op een adres om het terug op de ring te zetten. Alleen op dit apparaat bewaard",
-        "pl": "Ostatnie adresy i Ulubione w wybieraku: dotknij jednego, by wrócić z nim na pierścień. Zapisane tylko na tym urządzeniu",
-        "fr": "Adresses récentes et Favoris dans le composeur : touche-en une pour la remettre sur l'anneau. Gardés uniquement sur cet appareil",
-        "pt-BR": "Endereços recentes e Favoritos no discador: toque em um para colocá-lo de volta no anel. Guardados apenas neste dispositivo",
-        "it": "Indirizzi recenti e Preferiti nel compositore: tocca un indirizzo per rimetterlo sull'anello. Salvati solo su questo dispositivo"
-      }
-    },
-    {
-      "tag": "new",
-      "text": {
-        "en": "Reviews & feedback has a 4th Other chip and an optional reply email, used only to answer you and never saved",
-        "es": "Reseñas y comentarios tiene una cuarta opción, Otro, y un correo de respuesta opcional, que solo sirve para responderte y nunca se guarda",
-        "de": "Bewertungen & Feedback hat jetzt einen vierten Chip, Sonstiges, und eine optionale Antwort-E-Mail, die nur für deine Antwort genutzt und nie gespeichert wird",
-        "nl": "Reviews & feedback heeft een vierde optie, Anders, en een optioneel antwoordadres dat alleen dient om je te antwoorden en nooit wordt opgeslagen",
-        "pl": "Opinie i uwagi mają czwartą opcję, Inne, oraz opcjonalny e-mail do odpowiedzi, używany tylko do odpisania ci i nigdy nie zapisywany",
-        "fr": "Avis et retours a maintenant une 4e option, Autre, et un e-mail de réponse facultatif, utilisé uniquement pour te répondre et jamais enregistré",
-        "pt-BR": "Avaliações e feedback ganhou uma 4ª opção, Outro, e um e-mail de resposta opcional, usado só para responder a você e nunca guardado",
-        "it": "Recensioni e feedback ha una quarta opzione, Altro, e un'email di risposta facoltativa, usata solo per risponderti e mai salvata"
-      }
-    },
-    {
-      "tag": "new",
-      "text": {
-        "en": "The Atlas is listening: one tap to tell us if you want a Players' wallpaper section",
-        "es": "El Atlas escucha: un toque para decirnos si quieres una sección de fondos de pantalla de jugadores",
-        "de": "Der Atlas hört zu: Mit einem Tipp sagst du uns, ob du einen Bereich für Spieler-Hintergrundbilder willst",
-        "nl": "De Atlas luistert: met één tik laat je weten of je een sectie met achtergronden van spelers wilt",
-        "pl": "Atlas nasłuchuje: jednym dotknięciem powiedz nam, czy chcesz sekcję tapet od graczy",
-        "fr": "L'Atlas écoute : un toucher pour nous dire si tu veux une section de fonds d'écran des joueurs",
-        "pt-BR": "O Atlas está ouvindo: um toque para nos dizer se você quer uma seção de papéis de parede dos jogadores",
-        "it": "L'Atlas ascolta: un tocco per dirci se vuoi una sezione di sfondi dei giocatori"
-      }
-    },
-    {
-      "tag": "improved",
-      "text": {
-        "en": "Medals are now drawn pictures instead of emoji",
-        "es": "Las medallas ahora son imágenes dibujadas en lugar de emojis",
-        "de": "Medaillen sind jetzt gezeichnete Bilder statt Emojis",
-        "nl": "Medailles zijn nu getekende afbeeldingen in plaats van emoji",
-        "pl": "Medale są teraz rysowanymi obrazkami zamiast emoji",
-        "fr": "Les médailles sont maintenant des images dessinées au lieu d'emojis",
-        "pt-BR": "As medalhas agora são imagens desenhadas em vez de emojis",
-        "it": "Le medaglie ora sono immagini disegnate al posto delle emoji"
-      }
-    },
-    {
-      "tag": "improved",
-      "text": {
-        "en": "All icons redesigned: a new crystal style across buttons, menus and pop-ups, with a text description on every picture for screen readers",
-        "es": "Todos los iconos rediseñados: un nuevo estilo de cristal en botones, menús y ventanas, con una descripción de texto en cada imagen para lectores de pantalla",
-        "de": "Alle Icons neu gestaltet: ein neuer Kristallstil für Buttons, Menüs und Pop-ups, mit Textbeschreibung für jedes Bild für Screenreader",
-        "nl": "Alle iconen opnieuw ontworpen: een nieuwe kristalstijl voor knoppen, menu's en pop-ups, met een tekstbeschrijving bij elke afbeelding voor schermlezers",
-        "pl": "Wszystkie ikony przeprojektowane: nowy kryształowy styl przycisków, menu i okien, z opisem tekstowym przy każdym obrazku dla czytników ekranu",
-        "fr": "Toutes les icônes repensées : un nouveau style cristal pour les boutons, menus et fenêtres, avec une description textuelle sur chaque image pour les lecteurs d'écran",
-        "pt-BR": "Todos os ícones redesenhados: um novo estilo de cristal em botões, menus e janelas, com descrição em texto em cada imagem para leitores de tela",
-        "it": "Tutte le icone ridisegnate: un nuovo stile cristallo per pulsanti, menu e finestre, con una descrizione testuale su ogni immagine per gli screen reader"
+        "en": "Scanned a batch? Copy the list, save it as a CSV, or send any address to the glyph ring with Dial it",
+        "es": "¿Escaneaste un lote? Copia la lista, guárdala como CSV o envía cualquier dirección al anillo de glifos con Marcar",
+        "de": "Einen Stapel gescannt? Kopiere die Liste, speichere sie als CSV oder schicke jede Adresse mit „Wählen“ auf den Glyphenring",
+        "nl": "Een stapel gescand? Kopieer de lijst, sla hem op als CSV of stuur elk adres naar de glyphring met Kiezen",
+        "pl": "Zeskanowałeś kilka? Skopiuj listę, zapisz ją jako CSV albo wyślij dowolny adres na pierścień glifów przyciskiem Wybierz",
+        "fr": "Un lot scanné ? Copie la liste, enregistre-la en CSV ou envoie n'importe quelle adresse sur l'anneau de glyphes avec Composer",
+        "pt-BR": "Escaneou um lote? Copie a lista, salve como CSV ou envie qualquer endereço para o anel de glifos com Discar",
+        "it": "Scansionato un gruppo? Copia l'elenco, salvalo come CSV o manda qualsiasi indirizzo sull'anello dei glifi con Componi"
       }
     }
   ],

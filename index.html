@@ -251,6 +251,12 @@ img{max-width:100%}
 /* ── DIALER ── */
 .dialer{position:relative;overflow:hidden;padding:64px 22px;background:radial-gradient(ellipse 60% 70% at 70% 50%,rgba(0,229,255,.1),transparent 70%),var(--bg-deep);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)}
 .dial-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;row-gap:30px;align-items:center}
+.dial-modes{max-width:1240px;margin:0 auto 26px;display:flex;justify-content:center;gap:10px}
+.dial-modes button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border-radius:8px;font-family:var(--f-display);font-size:.72rem;font-weight:700;letter-spacing:1.5px;cursor:pointer;border:1px solid var(--border);background:var(--panel);color:var(--text-dim)}
+.dial-modes button:hover{color:var(--white)}
+.dial-modes button[aria-selected=true]{background:rgba(0,229,255,.1);color:var(--cyan);border-color:var(--cyan)}
+.scan-pane{max-width:760px;margin:0 auto}
+.scan-pane[hidden]{display:none}
 .dial-text{display:flex;flex-direction:column;gap:18px}
 .dial-text p{margin:0;font-size:1.1rem;color:var(--text-dim);max-width:46ch}
 .steps{display:grid;gap:12px;margin-top:4px}
@@ -539,7 +545,7 @@ HUB</h1>
 
 <!-- ═══ PHONE JUMP BAR (sticky; hidden on desktop — mobile.css/mobile.js) ═══ -->
 <nav class="jumpbar" id="jumpbar" aria-label="Jump to a section">
-  <button class="jb-lang" type="button" data-lang-btn aria-label="Language"><img class="ci" src="assets/crystal/ci-globe.webp?v=20261112" alt="Language" aria-hidden="true"></button><a href="#nodes">TOOLS</a><a href="#dialer">DIALER</a><a href="#translator">TRANSLATE</a><a href="#alliances">ALLIANCES</a><a href="#trending"><i class="nmsfl" aria-hidden="true"></i>TRENDING</a><a href="#traveller">MY ID</a>
+  <button class="jb-lang" type="button" data-lang-btn aria-label="Language"><img class="ci" src="assets/crystal/ci-globe.webp?v=20261112" alt="Language" aria-hidden="true"></button><a href="#nodes">TOOLS</a><a href="#dialer">DIALER</a><a href="#scan">SCAN</a><a href="#translator">TRANSLATE</a><a href="#alliances">ALLIANCES</a><a href="#trending"><i class="nmsfl" aria-hidden="true"></i>TRENDING</a><a href="#traveller">MY ID</a>
 </nav>
 
 <!-- ═══ NODES ═══ -->
@@ -561,7 +567,7 @@ HUB</h1>
       </a>
       <a class="nrow gold" href="#dialer">
         <span class="img" role="img" aria-label="Portal Dialer: the portal glyph title" style="background-image:url('assets/tile-dialer.webp')"></span><span class="shade"></span>
-        <span class="body"><span class="tags"><span class="tag">NODE 07</span></span><span class="name">Portal Dialer</span><span class="desc">Dial a portal address on the glyph ring. See it light up, then open it on the Galactic Map.</span><span class="go">OPEN THE DIALER <span>→</span></span></span>
+        <span class="body"><span class="tags"><span class="tag">NODE 07</span></span><span class="name">Portal Dialer</span><span class="desc">Dial a portal address on the glyph ring, or scan one from a screenshot. Then open it on the Galactic Map.</span><span class="go">OPEN THE DIALER <span>→</span></span></span>
       </a>
       <a class="nlist" href="https://weather.nomansskyhub.app/" target="_blank" rel="noopener" data-node="Weather Station">
         <span class="img" role="img" aria-label="Weather Station: the planet day-cycle dial with sunrise and sunset arc" style="background-image:url('assets/tile-weather.webp')"></span><span class="shade"></span>
@@ -585,7 +591,8 @@ HUB</h1>
 
 <!-- ═══ PORTAL DIALER ═══ -->
 <section class="dialer" id="dialer">
-  <div class="dial-grid">
+  <div class="dial-modes" id="scan" role="tablist" aria-label="Portal mode"><button type="button" role="tab" id="modeDial" aria-selected="true" aria-controls="dialGrid">DIAL IT</button><button type="button" role="tab" id="modeScan" aria-selected="false" aria-controls="scanPane">SCAN IT</button></div>
+  <div class="dial-grid" id="dialGrid">
     <div class="dial-text">
       <div class="kicker">PORTAL DIALER</div>
       <h2 class="h2" style="font-size:clamp(1.8rem,3.2vw,2.6rem)">Travel to any system, in any galaxy</h2>
@@ -633,6 +640,7 @@ HUB</h1>
       <p class="saved-empty" id="savedCount" aria-live="polite" style="display:none"></p>
     </div>
   </div>
+  <div class="scan-pane" id="scanPane" role="tabpanel" aria-labelledby="modeScan" hidden><div id="scanHost"></div></div>
 </section>
 
 <!-- ═══ TRANSLATOR ═══ -->
@@ -1158,6 +1166,11 @@ HUB</h1>
       if(navigator.share&&/Mobi|Android/i.test(navigator.userAgent)){navigator.share({title:t,text:t,url:u}).catch(function(){});}
       else copy(u).then(function(){toast('✓ LINK COPIED · '+galaxyName().toUpperCase());});
     });
+    window.NMSDial={load:function(hex,g){
+      gi=g;sel.value=String(g);try{localStorage.setItem('nmsHubGalaxy',String(g));}catch(e){}
+      syncGalaxy();if(typeof syncMapLink==='function')syncMapLink();
+      addr=hex.split('').map(function(ch){return HEX.indexOf(ch);});wasDone=false;render();
+    }};
     if(pendingDeep){
       whenRevealed(function(){
         var small=window.innerWidth<760;document.querySelector(small?'.ring-wrap':'#dialer').scrollIntoView({behavior:reduce?'auto':'smooth',block:small?'center':'start'});
@@ -1302,6 +1315,39 @@ HUB</h1>
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 })();
 </script>
+<script>
+/* Dial it / Scan it (2026-11-30): the glyph reader (glyph-reader.js, same module as the Translator) loads only when Scan it is opened */
+(function(){
+  var tD=document.getElementById('modeDial'),tS=document.getElementById('modeScan'),grid=document.getElementById('dialGrid'),pane=document.getElementById('scanPane'),loaded=false;
+  if(!tD||!tS||!grid||!pane)return;
+  function load(){
+    if(loaded)return;loaded=true;
+    var l=document.createElement('link');l.rel='stylesheet';l.href='glyph-reader.css?v=20261130';document.head.appendChild(l);
+    window.NMS_GR={host:document.getElementById('scanHost'),icons:'assets/crystal/',cameraIcon:'assets/crystal/ci-camera.webp',onDial:function(hex,g){
+      set(false);if(window.NMSDial)window.NMSDial.load(hex,g);
+      var small=window.innerWidth<760;document.querySelector(small?'.ring-wrap':'#dialer').scrollIntoView({behavior:'smooth',block:small?'center':'start'});
+    }};
+    var s=document.createElement('script');s.src='glyph-reader.js?v=20261130';document.body.appendChild(s);
+  }
+  function set(scan,fromHash){
+    grid.style.display=scan?'none':'';pane.hidden=!scan;
+    tD.setAttribute('aria-selected',scan?'false':'true');tS.setAttribute('aria-selected',scan?'true':'false');
+    if(scan)load();
+    if(!fromHash&&window.history&&history.replaceState)history.replaceState(null,'',scan?'#scan':'#dialer');
+  }
+  tD.addEventListener('click',function(){set(false);});
+  tS.addEventListener('click',function(){set(true);});
+  function fromHash(){if(location.hash==='#scan'){set(true,true);var d=document.getElementById('scan');if(d)d.scrollIntoView({block:'start'});}}
+  window.addEventListener('hashchange',fromHash);
+  /* arriving on /#scan: the page drops the hash and plays the intro first, so open Scan it now and scroll to it once the intro is gone */
+  if(window.NMS_HASH==='#scan'||location.hash==='#scan'){
+    set(true,true);var tries=0,iv=setInterval(function(){
+      var i=document.getElementById('intro'),cs=i&&getComputedStyle(i),gone=!i||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0;
+      if(gone||tries++>150){clearInterval(iv);if(gone){var d=document.getElementById('scan');if(d)d.scrollIntoView({block:'start'});}}
+    },400);
+  }
+})();
+</script>
 <script src="alliances.js"></script>
 <script src="codex.js"></script>
 <script src="nms-push.js"></script>
@@ -1321,6 +1367,7 @@ HUB</h1>
   steps:[
     {sel:'.node-rows',title:'Seven free tools',body:'Tap a row to open that tool. Each one works on phone and PC and installs like an app.'},
     {sel:'.ring-wrap',title:'Portal dialer',body:'Tap the glyphs round the ring or type the hex code, then copy, share or open it on the Galactic Map.'},
+    {sel:'.dial-modes',title:'Scan a screenshot',body:'Switch to Scan it, drop one or more screenshots of portal glyphs, and the Hub reads the addresses for you.'},
     {sel:'.tr-box',title:'Translator',body:'Type English and see it written in the NMS font.'},
     {sel:['#discoveries .dc-col','.tr-tabs'],title:'Top surveyors',body:'Who charted the most on the Galactic Map this week. The top 3 get a medal. Follow the 3 steps to get your name here, and chart a new system every day for streak medals.'},
     {sel:'#trending',title:'Trending',body:'The systems travellers opened most this week. Tap one to fly there.'},
