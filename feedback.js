@@ -156,7 +156,7 @@
     $('fbStars').querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
     applyType(); check();
   }
-  window.NMSFeedback = { open: function () { open(); showTab('send'); }, openReviews: function () { open(); showTab('say'); }, close: function () { close(); } };
+  window.NMSFeedback = { open: function (o) { open(); showTab('send'); if (o && o.type) { var r = f.querySelector('input[name="fbType"][value="' + o.type + '"]'); if (r) { r.checked = true; applyType(); } } }, openReviews: function () { open(); showTab('say'); }, close: function () { close(); } };
 
   btn.addEventListener('click', function () { open(); showTab('send'); });
   $('fbClose').addEventListener('click', function () { close(); });

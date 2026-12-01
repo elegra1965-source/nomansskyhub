@@ -426,6 +426,7 @@ footer .atlas-poll .ap-btns .btn{padding:9px 14px;font-size:.62rem;font-weight:4
 .atlas-poll .ap-btns .ap-yes{border-color:var(--gold);color:var(--gold)}
 .atlas-poll .ap-done{display:none;font-family:var(--f-display);font-size:.7rem;letter-spacing:2px;color:var(--cyan);margin-top:8px}
 .atlas-poll.voted .ap-btns{display:none}.atlas-poll.voted .ap-done{display:block}
+.atlas-poll .ap-tell{display:none;margin-top:10px;padding:9px 14px;font-size:.62rem;font-weight:400;border-color:var(--gold);color:var(--gold)}.atlas-poll.voted-yes .ap-tell{display:inline-block}
 @media(max-width:420px){.atlas-poll{padding:12px}.atlas-poll img{width:36px;height:36px;top:10px;right:10px}.atlas-poll .ap-k,.atlas-poll .ap-q{padding-right:46px}}
 #tourDlg{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,12,.88)}
 #tourDlg.show{display:flex}
@@ -691,6 +692,7 @@ HUB</h1>
         <div class="ap-q">Travellers are asking for a Players' wallpaper section: your own screenshots shared as wallpapers, credited to you. Should the Atlas build it?</div>
         <div class="ap-btns"><button type="button" class="btn ap-yes" data-v="yes">TRANSMIT: YES</button><button type="button" class="btn" data-v="no">NOT NOW</button></div>
         <div class="ap-done" role="status">SIGNAL RECEIVED, TRAVELLER</div>
+        <button type="button" class="btn ap-tell" id="apTell">TELL US WHAT YOU'D LIKE</button>
       </div>
     </div>
     <div class="mono" style="font-size:.8rem;letter-spacing:2px;color:var(--text-dim)" translate="no">BUILT BY ELEGRA1965 · TRAVELLER T672B774 · FRIEND CODE MGD8-C6PP-XKFGT</div>
@@ -1289,11 +1291,14 @@ HUB</h1>
   /* 2026-11-09 THE ATLAS IS LISTENING poll: one tap per browser (localStorage nmsPollWallpapers, holds only yes/no), counted as a GoatCounter event idea/player-wallpapers-yes|no. No server, nothing sent except the anonymous event. */
   (function(){
     var box=document.getElementById('atlasPoll');if(!box)return;var K='nmsPollWallpapers';
-    try{if(localStorage.getItem(K))box.classList.add('voted');}catch(e){}
+    try{var sv=localStorage.getItem(K);if(sv){box.classList.add('voted');if(sv==='yes')box.classList.add('voted-yes');}}catch(e){}
     box.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');
       try{localStorage.setItem(K,v);}catch(x){}
       try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'idea/player-wallpapers-'+v,title:'Poll: Players wallpapers '+v,event:true});}catch(x){}
-      box.classList.add('voted');});
+      box.classList.add('voted');if(v==='yes')box.classList.add('voted-yes');});
+    var tb=document.getElementById('apTell');if(tb)tb.addEventListener('click',function(){
+      try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'idea/player-wallpapers-tell',title:'Poll: Players wallpapers tell us',event:true});}catch(x){}
+      if(window.NMSFeedback)window.NMSFeedback.open({type:'idea'});});
   })();
 
   /* ── INSTALL APP button (same approach as the Alphabet Translator): one-tap install where the browser
