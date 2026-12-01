@@ -476,6 +476,7 @@ footer .atlas-poll .ap-btns .btn{padding:9px 14px;font-size:.62rem;font-weight:4
 <link rel="stylesheet" href="discoveries.css?v=20261112">
 <link rel="stylesheet" href="trending.css?v=20261128a">
 <link rel="stylesheet" href="mobile.css?v=20261121">
+<style>.auto-map{margin:12px 0 0;padding:10px 12px;border:1px solid #f0a500;color:#f0a500;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.auto-map[hidden]{display:none}.auto-map b{font-family:Orbitron,sans-serif;letter-spacing:.1em;min-width:1ch}.auto-map .btn{padding:6px 12px;min-height:0}.auto-warp{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;animation:awIn .35s ease-out forwards;cursor:pointer}.auto-warp video{width:100%;height:100%;object-fit:cover;display:block}@keyframes awIn{to{opacity:1}}</style>
 </head>
 <body>
 
@@ -1171,6 +1172,52 @@ HUB</h1>
       syncGalaxy();if(typeof syncMapLink==='function')syncMapLink();
       addr=hex.split('').map(function(ch){return HEX.indexOf(ch);});wasDone=false;render();
     }};
+    /* Open the portal (from a scan): let the portal play, then offer the Galactic Map after a short countdown the traveller can cancel */
+    var autoT=0,autoBox=null,autoCnt=null;
+    function autoCancel(){clearTimeout(autoT);clearInterval(autoT);if(autoBox)autoBox.hidden=true;}
+    /* the jump: the Galactic Map's own coloured warp clip, first time only, never in Calm mode, with reduced motion or on Save-Data */
+    var warpVid=null;
+    function warpOK(){
+      var seen=false,c=navigator.connection||{};
+      try{seen=!!localStorage.getItem('nmsJumpSeen');}catch(e){}
+      return !(seen||reduce||document.documentElement.classList.contains('calm')||c.saveData||/(^|-)2g$/.test(c.effectiveType||''));
+    }
+    function warpPrep(){
+      if(warpVid||!warpOK())return;
+      var v=document.createElement('video'),webm=v.canPlayType&&v.canPlayType('video/webm; codecs="vp9"');
+      v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+      v.src='https://map.nomansskyhub.app/warp_transition_portal.'+(webm?'webm':'mp4');v.load();warpVid=v;
+    }
+    function autoGo(){
+      var href=$('dialMap').href;
+      if(!warpVid||!warpOK()||warpVid.readyState<3){location.href=href;return;}
+      try{localStorage.setItem('nmsJumpSeen','1');}catch(e){}
+      var w=document.createElement('div');w.className='auto-warp';w.setAttribute('aria-hidden','true');w.appendChild(warpVid);document.body.appendChild(w);
+      var done=false;function go(){if(done)return;done=true;location.href=href;}
+      window.addEventListener('pageshow',function(e){if(e.persisted&&w.parentNode)w.parentNode.removeChild(w);});
+      w.addEventListener('click',go);
+      warpVid.play().then(function(){setTimeout(go,3500);}).catch(go);
+    }
+    window.NMSDial.autoMap=function(){
+      autoCancel();if(addr.length!==12)return;
+      warpPrep();
+      var want=code(),n=3;
+      if(!autoBox){
+        autoBox=document.createElement('div');autoBox.className='auto-map';autoBox.hidden=true;autoBox.setAttribute('role','status');autoBox.setAttribute('aria-live','polite');
+        autoBox.innerHTML='<span>Opening the Galactic Map in</span> <b></b> <button type="button" class="btn btn-ghost">Stay here</button>';
+        autoCnt=autoBox.querySelector('b');autoBox.querySelector('button').addEventListener('click',autoCancel);
+        document.querySelector('.dial-btns').insertAdjacentElement('afterend',autoBox);
+      }
+      autoT=setTimeout(function(){
+        if(addr.length!==12||code()!==want||document.hidden)return;
+        autoCnt.textContent=n;autoBox.hidden=false;
+        autoT=setInterval(function(){
+          if(addr.length!==12||code()!==want||document.hidden){autoCancel();return;}
+          n--;if(n<=0){clearInterval(autoT);autoGo();return;}
+          autoCnt.textContent=n;
+        },1000);
+      },4200);
+    };
     if(pendingDeep){
       whenRevealed(function(){
         var small=window.innerWidth<760;document.querySelector(small?'.ring-wrap':'#dialer').scrollIntoView({behavior:reduce?'auto':'smooth',block:small?'center':'start'});
@@ -1322,12 +1369,12 @@ HUB</h1>
   if(!tD||!tS||!grid||!pane)return;
   function load(){
     if(loaded)return;loaded=true;
-    var l=document.createElement('link');l.rel='stylesheet';l.href='glyph-reader.css?v=20261130b';document.head.appendChild(l);
-    window.NMS_GR={host:document.getElementById('scanHost'),icons:'assets/crystal/',cameraIcon:'assets/crystal/ci-camera.webp',onDial:function(hex,g){
-      set(false);if(window.NMSDial)window.NMSDial.load(hex,g);
+    var l=document.createElement('link');l.rel='stylesheet';l.href='glyph-reader.css?v=20261201b';document.head.appendChild(l);
+    window.NMS_GR={host:document.getElementById('scanHost'),icons:'assets/crystal/',cameraIcon:'assets/crystal/ci-camera.webp',dialLabel:'Open the portal',dialRowLabel:'Open portal',dialPulse:true,onDial:function(hex,g){
+      set(false);if(window.NMSDial){window.NMSDial.load(hex,g);if(window.NMSDial.autoMap)window.NMSDial.autoMap();}
       var small=window.innerWidth<760;document.querySelector(small?'.ring-wrap':'#dialer').scrollIntoView({behavior:'smooth',block:small?'center':'start'});
     }};
-    var s=document.createElement('script');s.src='glyph-reader.js?v=20261130b';document.body.appendChild(s);
+    var s=document.createElement('script');s.src='glyph-reader.js?v=20261201b';document.body.appendChild(s);
   }
   function set(scan,fromHash){
     grid.style.display=scan?'none':'';pane.hidden=!scan;
@@ -1367,7 +1414,7 @@ HUB</h1>
   steps:[
     {sel:'.node-rows',title:'Seven free tools',body:'Tap a row to open that tool. Each one works on phone and PC and installs like an app.'},
     {sel:'.ring-wrap',title:'Portal dialer',body:'Tap the glyphs round the ring or type the hex code, then copy, share or open it on the Galactic Map.'},
-    {sel:'.dial-modes',title:'Scan a screenshot',body:'Switch to Scan it, drop one or more screenshots of portal glyphs, and the Hub reads the addresses for you.'},
+    {sel:'.dial-modes',title:'Scan a screenshot',body:'Switch to Scan it, drop one or more screenshots of portal glyphs and the Hub reads the addresses. Then press Open the portal, watch it open and the Galactic Map follows.'},
     {sel:'.tr-box',title:'Translator',body:'Type English and see it written in the NMS font.'},
     {sel:['#discoveries .dc-col','.tr-tabs'],title:'Top surveyors',body:'Who charted the most on the Galactic Map this week. The top 3 get a medal. Follow the 3 steps to get your name here, and chart a new system every day for streak medals.'},
     {sel:'#trending',title:'Trending',body:'The systems travellers opened most this week. Tap one to fly there.'},

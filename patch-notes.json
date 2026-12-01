@@ -1,33 +1,20 @@
 {
-  "version": "v7.6",
-  "date": "2026-11-30",
+  "version": "v7.7",
+  "date": "2026-12-04",
   "site": "NO MAN'S SKY HUB",
   "lastToday": false,
   "items": [
     {
       "tag": "new",
       "text": {
-        "en": "You told us you couldn't find it. The portal glyph reader had got lost, so it is back at the front: the Dialer now has a Scan it tab. Drop one or many screenshots and it reads every address for you",
-        "es": "Nos dijisteis que no lo encontrabais. El lector de glifos de portal se había perdido, así que vuelve al frente: el Marcador ahora tiene una pestaña Escanear. Suelta una o varias capturas y lee todas las direcciones por ti",
-        "de": "Ihr habt uns gesagt, dass ihr ihn nicht findet. Der Portalglyphen-Leser war in Vergessenheit geraten und steht jetzt wieder vorn: Der Dialer hat einen Tab „Scannen“. Wirf einen oder mehrere Screenshots hinein, und er liest alle Adressen für dich",
-        "nl": "Jullie gaven aan dat je hem niet kon vinden. De portaalglyph-lezer was zoekgeraakt en staat nu weer vooraan: de Dialer heeft nu een tab Scannen. Sleep een of meer screenshots erin en hij leest alle adressen voor je",
-        "pl": "Daliście znać, że nie możecie go znaleźć. Czytnik glifów portalu gdzieś zniknął, więc wraca na wierzch: Wybierak ma teraz zakładkę Skanuj. Upuść jeden lub kilka zrzutów ekranu, a odczyta wszystkie adresy",
-        "fr": "Vous nous avez dit que vous ne le trouviez pas. Le lecteur de glyphes de portail s'était perdu, il revient donc au premier plan : le Composeur a maintenant un onglet Scanner. Dépose une ou plusieurs captures et il lit toutes les adresses pour toi",
-        "pt-BR": "Vocês nos disseram que não conseguiam encontrá-lo. O leitor de glifos de portal tinha se perdido, então volta para a frente: o Discador agora tem uma aba Escanear. Solte uma ou várias capturas e ele lê todos os endereços para você",
-        "it": "Ci avete detto che non riuscivate a trovarlo. Il lettore di glifi del portale si era perso, quindi torna in primo piano: il Compositore ha ora una scheda Scansiona. Trascina uno o più screenshot e legge tutti gli indirizzi per te"
-      }
-    },
-    {
-      "tag": "new",
-      "text": {
-        "en": "Scanned a batch? Copy the list, save it as a CSV, or send any address to the glyph ring with Dial it",
-        "es": "¿Escaneaste un lote? Copia la lista, guárdala como CSV o envía cualquier dirección al anillo de glifos con Marcar",
-        "de": "Einen Stapel gescannt? Kopiere die Liste, speichere sie als CSV oder schicke jede Adresse mit „Wählen“ auf den Glyphenring",
-        "nl": "Een stapel gescand? Kopieer de lijst, sla hem op als CSV of stuur elk adres naar de glyphring met Kiezen",
-        "pl": "Zeskanowałeś kilka? Skopiuj listę, zapisz ją jako CSV albo wyślij dowolny adres na pierścień glifów przyciskiem Wybierz",
-        "fr": "Un lot scanné ? Copie la liste, enregistre-la en CSV ou envoie n'importe quelle adresse sur l'anneau de glyphes avec Composer",
-        "pt-BR": "Escaneou um lote? Copie a lista, salve como CSV ou envie qualquer endereço para o anel de glifos com Discar",
-        "it": "Scansionato un gruppo? Copia l'elenco, salvalo come CSV o manda qualsiasi indirizzo sull'anello dei glifi con Componi"
+        "en": "Scan a screenshot and the gold Open the portal button now plays the portal, then flies you to the Galactic Map on its own. Press Stay here if you would rather remain",
+        "es": "Escanea una captura y el botón dorado Abrir el portal ahora muestra el portal y luego te lleva solo al Galactic Map. Pulsa Quedarme aquí si prefieres quedarte",
+        "de": "Scanne einen Screenshot, und der goldene Knopf Portal öffnen zeigt jetzt das Portal und fliegt dich dann von selbst zur Galactic Map. Drück auf Hier bleiben, wenn du lieber bleiben möchtest",
+        "nl": "Scan een screenshot en de gouden knop Open het portaal toont nu het portaal en vliegt je daarna vanzelf naar de Galactic Map. Druk op Blijf hier als je liever blijft",
+        "pl": "Zeskanuj zrzut ekranu, a złoty przycisk Otwórz portal pokaże teraz portal i sam przeniesie cię do Galactic Map. Naciśnij Zostań tutaj, jeśli wolisz zostać",
+        "fr": "Scanne une capture et le bouton doré Ouvrir le portail montre maintenant le portail, puis t'emmène tout seul sur la Galactic Map. Appuie sur Rester ici si tu préfères rester",
+        "pt-BR": "Escaneie uma captura e o botão dourado Abrir o portal agora mostra o portal e depois leva você sozinho ao Galactic Map. Toque em Ficar aqui se preferir ficar",
+        "it": "Scansiona uno screenshot e il pulsante dorato Apri il portale ora mostra il portale e poi ti porta da solo alla Galactic Map. Premi Resta qui se preferisci restare"
       }
     }
   ],
