@@ -16,6 +16,19 @@
         "pt-BR": "Escaneie uma captura e o botão dourado Abrir o portal agora mostra o portal e depois leva você sozinho ao Galactic Map. Toque em Ficar aqui se preferir ficar",
         "it": "Scansiona uno screenshot e il pulsante dorato Apri il portale ora mostra il portale e poi ti porta da solo alla Galactic Map. Premi Resta qui se preferisci restare"
       }
+    },
+    {
+      "tag": "new",
+      "text": {
+        "en": "Scanned an address that belongs to a pet from Xenodex? The card now names the pet and links to its page on Xenodex.",
+        "es": "¿Has escaneado una dirección que pertenece a una mascota de Xenodex? La tarjeta ahora nombra a la mascota y enlaza a su página en Xenodex.",
+        "de": "Hast du eine Adresse gescannt, die zu einem Haustier von Xenodex gehört? Die Karte nennt jetzt das Haustier und verlinkt auf seine Seite bei Xenodex.",
+        "nl": "Een adres gescand dat bij een huisdier van Xenodex hoort? De kaart noemt nu het huisdier en linkt naar de pagina op Xenodex.",
+        "pl": "Zeskanowałeś adres należący do zwierzaka z Xenodex? Karta podaje teraz zwierzaka i linkuje do jego strony w Xenodex.",
+        "fr": "Tu as scanné une adresse qui appartient à un compagnon de Xenodex ? La carte nomme maintenant le compagnon et renvoie vers sa page sur Xenodex.",
+        "pt-BR": "Escaneou um endereço que pertence a um pet do Xenodex? O cartão agora cita o pet e leva direto à página dele no Xenodex.",
+        "it": "Hai scansionato un indirizzo che appartiene a un animale di Xenodex? La scheda ora nomina l'animale e rimanda alla sua pagina su Xenodex."
+      }
     }
   ],
   "others": [
