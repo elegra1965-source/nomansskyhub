@@ -339,6 +339,7 @@ img{max-width:100%}
 .saved-empty{margin:12px 0 0;font-size:.92rem;color:var(--text-dim)}
 .dial-btns{justify-self:center;align-self:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(500px,88vw)}
 .dial-btns .btn{padding:12px 6px;font-size:.64rem;text-align:center}
+.dial-btns #dialPet{grid-column:1/-1;text-align:center;font-size:.9rem;color:var(--text-dim);line-height:1.5}.dial-btns #dialPet a{color:var(--cyan);text-decoration:none}.dial-btns #dialPet a:hover{text-decoration:underline}
 .dial-btns #dialMap{grid-column:1/-1;padding:15px 10px;font-size:.74rem}
 /* dialer v6 look (2026-11-07, Tony): bigger 6x2 glyph address with a white pop on each pick, smaller hex box, glyphs flash white on the ring, portal burst flare sits above the stones */
 .slots{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:20px 14px 14px}
@@ -622,6 +623,7 @@ HUB</h1>
     <div class="field slots" id="dialSlots"><span class="legend">GLYPH ADDRESS</span></div>
     <span class="hex-note">The same address written as numbers and letters (0–9, A–F). The first glyph picks the planet (1–6) in that system. The Galactic Map shows the whole system, so it always lists it as 1.</span>
     <div class="dial-btns">
+      <div class="pet-note" id="dialPet" hidden></div>
       <button class="btn" id="dialRandom" type="button">RANDOM</button>
       <button class="btn" id="dialCopy" type="button">COPY CODE</button>
       <button class="btn" id="dialShare" type="button">SHARE LINK</button>
@@ -1048,7 +1050,23 @@ HUB</h1>
       wasDone=full;
       /* a different full address pasted over a full one is a new recent too */
       if(full){var rcc=code();if(rcc!==lastRC){lastRC=rcc;addRecent();}}else lastRC='';
-      syncMapLink();syncUrl();
+      syncMapLink();syncUrl();petNote();
+    }
+    /* rare pets (Xenodex list, static file nms-pets.json on this site): one line under the glyphs when the dialled address has listed pets */
+    var PETD=null,PETP=null;
+    function petsLoad(){return PETP||(PETP=fetch('nms-pets.json').then(function(r){return r.json();}).then(function(j){PETD=j;petNote();return j;}).catch(function(){PETP=null;return null;}));}
+    function petNote(){
+      var el=$('dialPet');if(!el)return;
+      if(addr.length!==12){el.hidden=true;return;}
+      if(!PETD){petsLoad();return;}
+      var c=code(),tail=c.slice(1),T=function(k){return window.NMS_T?NMS_T(k):k;};
+      var pets=PETD.p.filter(function(p){return Number(p[3])===gi&&String(p[4]).toUpperCase().slice(1)===tail;});
+      if(!pets.length){el.hidden=true;return;}
+      var here=pets.some(function(p){return String(p[4]).toUpperCase()===c;});
+      el.textContent='';el.appendChild(document.createTextNode(T(here?'Pet here:':'Pet in this system:')+' '));
+      pets.slice(0,3).forEach(function(p,i){if(i)el.appendChild(document.createTextNode(', '));var a=document.createElement('a');a.textContent=p[1]||(PETD.t[p[2]]+' #'+p[0]);a.href='https://xenodexnomanssky.fun/?tab=pets&id='+p[0];a.target='_blank';a.rel='noopener';el.appendChild(a);});
+      if(pets.length>3)el.appendChild(document.createTextNode(' +'+(pets.length-3)));
+      el.appendChild(document.createTextNode(' · Xenodex'));el.hidden=false;
     }
     /* 2026-10-24 (Tony): type or paste the hex, like the Translator. Each digit fills the next glyph;
        spaces, dashes and other characters are ignored. */
