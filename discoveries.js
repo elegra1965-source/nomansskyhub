@@ -152,7 +152,7 @@
         var sh = el('div', 'dc-shots');
         x.shots.forEach(function (u, i) { var im = el('img'); im.src = u; im.loading = 'lazy'; im.alt = i ? 'Space station photo' : 'System screenshot'; im.onload = function () { if (im.naturalWidth / im.naturalHeight < 16 / 9 / x.shots.length * 0.75) im.classList.add('dc-tall'); }; sh.appendChild(im); });
         a.appendChild(sh);
-      } else a.appendChild(el('div', 'dc-noshot', 'NO PHOTO YET'));
+      } else a.appendChild(el('div', 'dc-noshot', x.who === 'Unnamed traveller' ? T2('NO PHOTO FROM THIS TRAVELLER YET') : T2('NO PHOTO FROM {name} YET', { name: x.who.toUpperCase() })));
       var b = el('div', 'dc-body');
       b.appendChild(el('div', 'dc-name', x.name));
       var m = el('div', 'dc-meta'); m.appendChild(document.createTextNode('by ')); m.appendChild(el('b', null, x.who));
