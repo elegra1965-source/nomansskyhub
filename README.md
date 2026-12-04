@@ -34,6 +34,8 @@ The front door to a family of free, fan-made *No Man's Sky* tools. One cinematic
 
 <img src="screenshots/18-scan-it-results.jpg" alt="The Scan it tab on a phone: three screenshots read, each row showing the hex address, the portal glyphs, the galaxy, the planet from NMS Almanac and Check, Map and Dial it buttons" width="300">
 
+<img src="screenshots/19-open-the-portal-countdown.jpg" alt="The Dialer after a scan: a gold countdown bar reading Opening the Galactic Map in 2 with a Stay here button, above the portal ring" width="300">
+
 - **Speak like the Atlas.** A built-in NMS alphabet translator.
 - **Expedition milestones & tips.** Under the live expedition card, every milestone of the current expedition by phase — what to do, hints and rewards — read live from the No Man's Sky Wiki.
 - **Traveller ID.** Save your name, platform, home galaxy and (optionally) your NMS friend code once. The sister sites read it from a small cookie on `.nomansskyhub.app` (nothing goes to a server): ATLAS greets you by name, the Galactic Map opens in your home galaxy on a first visit, the Weather planet card carries your name, and the Theme Pack's portal wallpaper fills in your name, galaxy and friend code. "Forget me" removes it.
