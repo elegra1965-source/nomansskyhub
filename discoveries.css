@@ -29,7 +29,7 @@
 .dc-shots img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;display:block}
 /* 2026-11-01: a tall picture (e.g. a collage saved with 'use the whole picture') stays inside the 16:9 box, shown whole */
 .dc-shots img.dc-tall{object-fit:contain}
-.dc-noshot{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;background:rgba(255,255,255,.03);font-family:var(--f-mono);font-size:11px;letter-spacing:3px;color:var(--text-dim)}
+.dc-noshot{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;background:rgba(255,255,255,.03);font-family:var(--f-mono);font-size:11px;letter-spacing:3px;color:var(--text-dim);text-align:center;padding:0 14px;overflow-wrap:anywhere;line-height:1.6}
 .dc-body{padding:12px 14px 14px;display:grid;gap:7px;min-width:0}
 .dc-name{font-family:var(--f-body);font-weight:700;font-size:18px;line-height:1.2;color:var(--white);overflow-wrap:anywhere}
 .dc-meta{font-family:var(--f-body);font-size:14px;color:var(--text-dim)}

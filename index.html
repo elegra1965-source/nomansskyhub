@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>No Man's Sky Hub | Free Tools: Atlas AI, Map &amp; Portal Dialer</title>
 <script src="/calm.js?v=3"></script>
-<script src="/lang.js?v=7"></script>
+<script src="/lang.js?v=9"></script>
 <script src="/nms-update.js?v=5" defer></script>
 <script src="/nms-events.js?v=20261123" defer></script>
 <script src="/nms-expedition.js?v=20261125"></script>
@@ -17,15 +17,15 @@
 <meta property="og:site_name" content="No Man's Sky Hub">
 <meta property="og:url" content="https://nomansskyhub.app/">
 <meta property="og:title" content="No Man's Sky Hub | Free NMS Tools">
-<meta property="og:description" content="Atlas AI, a 3D galactic map, a portal glyph dialer, a glyph translator, NMS-style weather and a theme pack. Free, no account, works on phone and desktop.">
-<meta property="og:image" content="https://nomansskyhub.app/assets/og-card.jpg">
+<meta property="og:description" content="Atlas AI, a 3D galactic map, a portal glyph dialer, a glyph translator, NMS-style weather, a theme pack and an Obsidian theme. Free, no account, works on phone and desktop.">
+<meta property="og:image" content="https://nomansskyhub.app/assets/og-card.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="No Man's Sky Hub. Seven free NMS tools">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="No Man's Sky Hub | Free NMS Tools">
-<meta name="twitter:description" content="Atlas AI, a 3D galactic map, a portal glyph dialer, a glyph translator, NMS-style weather and a theme pack. Free, no account.">
-<meta name="twitter:image" content="https://nomansskyhub.app/assets/og-card.jpg">
+<meta name="twitter:description" content="Atlas AI, a 3D galactic map, a portal glyph dialer, a glyph translator, NMS-style weather, a theme pack and an Obsidian theme. Free, no account.">
+<meta name="twitter:image" content="https://nomansskyhub.app/assets/og-card.jpg?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"No Man's Sky Hub","alternateName":"NMS Hub","url":"https://nomansskyhub.app/","description":"Seven free fan-made tools for No Man's Sky travellers.","author":{"@type":"Person","name":"elegra1965"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Free No Man's Sky tools", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Atlas AI: No Man's Sky voice companion", "url": "https://atlas.nomansskyhub.app/"}, {"@type": "ListItem", "position": 2, "name": "NMS Galactic Map: 3D galaxy map & portal address decoder", "url": "https://map.nomansskyhub.app/"}, {"@type": "ListItem", "position": 3, "name": "NMS Alphabet Translator & Portal Glyph Reader", "url": "https://translator.nomansskyhub.app/"}, {"@type": "ListItem", "position": 4, "name": "Atlas Weather Station: weather as a No Man's Sky planet scan", "url": "https://weather.nomansskyhub.app/"}, {"@type": "ListItem", "position": 5, "name": "No Man's Sky Theme Pack: icons, wallpapers, widgets & NMS font", "url": "https://theme.nomansskyhub.app/"}, {"@type": "ListItem", "position": 6, "name": "Traveller Discoveries: systems charted this week", "url": "https://map.nomansskyhub.app/community"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the No Man's Sky Hub?", "acceptedAnswer": {"@type": "Answer", "text": "A free, fan-made home for seven No Man's Sky tools: the Atlas AI voice companion, the Galactic Map, the Alphabet Translator, the Weather Station, the Theme Pack, the Atlas Obsidian Theme and the Portal Dialer. It is not affiliated with Hello Games."}}, {"@type": "Question", "name": "Is it free, and do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, every tool is free, and there is no account or sign-up. Each one also installs as an app on your phone or computer."}}, {"@type": "Question", "name": "Is my data saved anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Your favourites, recent addresses and settings are kept only on your own device. Visit counts come from a cookie-free counter, and anything you send through Reviews & feedback goes only to elegra1965."}}, {"@type": "Question", "name": "How do I dial a portal address?", "acceptedAnswer": {"@type": "Answer", "text": "In the portal dialer, tap the 12 glyphs in order or type the hex address. The ring turns to each glyph like the game's portal, and Show on map opens the address on the Galactic Map."}}, {"@type": "Question", "name": "Is it available in my language?", "acceptedAnswer": {"@type": "Answer", "text": "English, Español, Deutsch, Nederlands, Polski, Français, Português (Brasil) and Italiano. Pick one from the language button and the other sites follow your choice."}}, {"@type": "Question", "name": "Can I install it as an app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Install app on this page, or your browser's Add to Home Screen option, and it opens like any other app."}}]}</script>
@@ -340,6 +340,7 @@ img{max-width:100%}
 .saved-empty{margin:12px 0 0;font-size:.92rem;color:var(--text-dim)}
 .dial-btns{justify-self:center;align-self:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(500px,88vw)}
 .dial-btns .btn{padding:12px 6px;font-size:.64rem;text-align:center}
+.dial-btns #dialPet{grid-column:1/-1;text-align:center;font-size:.9rem;color:var(--text-dim);line-height:1.5}.dial-btns #dialPet a{color:var(--cyan);text-decoration:none}.dial-btns #dialPet a:hover{text-decoration:underline}
 .dial-btns #dialMap{grid-column:1/-1;padding:15px 10px;font-size:.74rem}
 /* dialer v6 look (2026-11-07, Tony): bigger 6x2 glyph address with a white pop on each pick, smaller hex box, glyphs flash white on the ring, portal burst flare sits above the stones */
 .slots{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:20px 14px 14px}
@@ -427,6 +428,7 @@ footer .atlas-poll .ap-btns .btn{padding:9px 14px;font-size:.62rem;font-weight:4
 .atlas-poll .ap-btns .ap-yes{border-color:var(--gold);color:var(--gold)}
 .atlas-poll .ap-done{display:none;font-family:var(--f-display);font-size:.7rem;letter-spacing:2px;color:var(--cyan);margin-top:8px}
 .atlas-poll.voted .ap-btns{display:none}.atlas-poll.voted .ap-done{display:block}
+.atlas-poll .ap-tell{display:none;margin-top:10px;padding:9px 14px;font-size:.62rem;font-weight:400;border-color:var(--gold);color:var(--gold)}.atlas-poll.voted-yes .ap-tell{display:inline-block}
 @media(max-width:420px){.atlas-poll{padding:12px}.atlas-poll img{width:36px;height:36px;top:10px;right:10px}.atlas-poll .ap-k,.atlas-poll .ap-q{padding-right:46px}}
 #tourDlg{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,12,.88)}
 #tourDlg.show{display:flex}
@@ -474,7 +476,7 @@ footer .atlas-poll .ap-btns .btn{padding:9px 14px;font-size:.62rem;font-weight:4
 <link rel="stylesheet" href="traveller.css">
 <link rel="stylesheet" href="ticker.css?v=20261110b">
 <link rel="stylesheet" href="feedback.css?v=20261104">
-<link rel="stylesheet" href="discoveries.css?v=20261112">
+<link rel="stylesheet" href="discoveries.css?v=20261203">
 <link rel="stylesheet" href="trending.css?v=20261128a">
 <link rel="stylesheet" href="mobile.css?v=20261121">
 <style>.auto-map{margin:12px 0 0;padding:10px 12px;border:1px solid #f0a500;color:#f0a500;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.auto-map[hidden]{display:none}.auto-map b{font-family:Orbitron,sans-serif;letter-spacing:.1em;min-width:1ch}.auto-map .btn{padding:6px 12px;min-height:0}.auto-warp{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;animation:awIn .35s ease-out forwards;cursor:pointer}.auto-warp video{width:100%;height:100%;object-fit:cover;display:block}@keyframes awIn{to{opacity:1}}</style>
@@ -623,6 +625,7 @@ HUB</h1>
     <div class="field slots" id="dialSlots"><span class="legend">GLYPH ADDRESS</span></div>
     <span class="hex-note">The same address written as numbers and letters (0–9, A–F). The first glyph picks the planet (1–6) in that system. The Galactic Map shows the whole system, so it always lists it as 1.</span>
     <div class="dial-btns">
+      <div class="pet-note" id="dialPet" hidden></div>
       <button class="btn" id="dialRandom" type="button">RANDOM</button>
       <button class="btn" id="dialCopy" type="button">COPY CODE</button>
       <button class="btn" id="dialShare" type="button">SHARE LINK</button>
@@ -693,6 +696,7 @@ HUB</h1>
         <div class="ap-q">Travellers are asking for a Players' wallpaper section: your own screenshots shared as wallpapers, credited to you. Should the Atlas build it?</div>
         <div class="ap-btns"><button type="button" class="btn ap-yes" data-v="yes">TRANSMIT: YES</button><button type="button" class="btn" data-v="no">NOT NOW</button></div>
         <div class="ap-done" role="status">SIGNAL RECEIVED, TRAVELLER</div>
+        <button type="button" class="btn ap-tell" id="apTell">TELL US WHAT YOU'D LIKE</button>
       </div>
     </div>
     <div class="mono" style="font-size:.8rem;letter-spacing:2px;color:var(--text-dim)" translate="no">BUILT BY ELEGRA1965 · TRAVELLER T672B774 · FRIEND CODE MGD8-C6PP-XKFGT</div>
@@ -1049,7 +1053,23 @@ HUB</h1>
       wasDone=full;
       /* a different full address pasted over a full one is a new recent too */
       if(full){var rcc=code();if(rcc!==lastRC){lastRC=rcc;addRecent();}}else lastRC='';
-      syncMapLink();syncUrl();
+      syncMapLink();syncUrl();petNote();
+    }
+    /* rare pets (Xenodex list, static file nms-pets.json on this site): one line under the glyphs when the dialled address has listed pets */
+    var PETD=null,PETP=null;
+    function petsLoad(){return PETP||(PETP=fetch('nms-pets.json').then(function(r){return r.json();}).then(function(j){PETD=j;petNote();return j;}).catch(function(){PETP=null;return null;}));}
+    function petNote(){
+      var el=$('dialPet');if(!el)return;
+      if(addr.length!==12){el.hidden=true;return;}
+      if(!PETD){petsLoad();return;}
+      var c=code(),tail=c.slice(1),T=function(k){return window.NMS_T?NMS_T(k):k;};
+      var pets=PETD.p.filter(function(p){return Number(p[3])===gi&&String(p[4]).toUpperCase().slice(1)===tail;});
+      if(!pets.length){el.hidden=true;return;}
+      var here=pets.some(function(p){return String(p[4]).toUpperCase()===c;});
+      el.textContent='';el.appendChild(document.createTextNode(T(here?'Pet here:':'Pet in this system:')+' '));
+      pets.slice(0,3).forEach(function(p,i){if(i)el.appendChild(document.createTextNode(', '));var a=document.createElement('a');a.textContent=p[1]||(PETD.t[p[2]]+' #'+p[0]);a.href='https://xenodexnomanssky.fun/?tab=pets&id='+p[0];a.target='_blank';a.rel='noopener';el.appendChild(a);});
+      if(pets.length>3)el.appendChild(document.createTextNode(' +'+(pets.length-3)));
+      el.appendChild(document.createTextNode(' · Xenodex'));el.hidden=false;
     }
     /* 2026-10-24 (Tony): type or paste the hex, like the Translator. Each digit fills the next glyph;
        spaces, dashes and other characters are ignored. */
@@ -1338,11 +1358,14 @@ HUB</h1>
   /* 2026-11-09 THE ATLAS IS LISTENING poll: one tap per browser (localStorage nmsPollWallpapers, holds only yes/no), counted as a GoatCounter event idea/player-wallpapers-yes|no. No server, nothing sent except the anonymous event. */
   (function(){
     var box=document.getElementById('atlasPoll');if(!box)return;var K='nmsPollWallpapers';
-    try{if(localStorage.getItem(K))box.classList.add('voted');}catch(e){}
+    try{var sv=localStorage.getItem(K);if(sv){box.classList.add('voted');if(sv==='yes')box.classList.add('voted-yes');}}catch(e){}
     box.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var v=b.getAttribute('data-v');
       try{localStorage.setItem(K,v);}catch(x){}
       try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'idea/player-wallpapers-'+v,title:'Poll: Players wallpapers '+v,event:true});}catch(x){}
-      box.classList.add('voted');});
+      box.classList.add('voted');if(v==='yes')box.classList.add('voted-yes');});
+    var tb=document.getElementById('apTell');if(tb)tb.addEventListener('click',function(){
+      try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'idea/player-wallpapers-tell',title:'Poll: Players wallpapers tell us',event:true});}catch(x){}
+      if(window.NMSFeedback)window.NMSFeedback.open({type:'idea'});});
   })();
 
   /* ── INSTALL APP button (same approach as the Alphabet Translator): one-tap install where the browser
@@ -1408,7 +1431,7 @@ HUB</h1>
 <script>/* medals + streaks (nms-medals.js, same file as the Galactic Map) */window.NMSMedals_CONFIG={glyph:function(ch){return "assets/glyph-mask-"+ch+".png";},mapUrl:"https://map.nomansskyhub.app",
   panelExtra:function(c){var a=document.createElement("a");a.className="nmsm-btn";a.style.cssText="display:flex;align-items:center;justify-content:center;margin:12px auto 0;max-width:320px;text-decoration:none";a.href="https://map.nomansskyhub.app/";a.target="_blank";a.rel="noopener";a.textContent="Chart a system on the Galactic Map ›";c.appendChild(a);}};</script>
 <script src="nms-medals.js?v=20261112"></script>
-<script src="discoveries.js?v=20261112"></script>
+<script src="discoveries.js?v=20261203"></script>
 <script src="trending.js?v=20261128a"></script>
 <script src="mobile.js"></script>
 <script src="/nms-tour.js?v=3"></script>
