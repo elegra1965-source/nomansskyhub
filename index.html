@@ -322,6 +322,7 @@ img{max-width:100%}
 .galaxy-pick small{font-size:.9rem;color:var(--text-dim);max-width:46ch}
 .hex-note{align-self:start;font-size:.9rem;color:var(--text-dim)}
 .saved{grid-column:1/-1;position:relative;margin-top:14px;padding:22px 20px 18px;border:1px solid rgba(240,165,0,.45);border-radius:10px;background:rgba(240,165,0,.035)}
+.saved>.legend::before,#dialSave::before,.saved-toggle>span:first-child::before{content:"";display:inline-block;width:16px;height:16px;flex:none;vertical-align:-3px;margin-right:6px;background:url(assets/crystal/ci-star.webp?v=20261201) center/contain no-repeat}
 .saved>.legend{position:absolute;top:-10px;left:14px;padding:0 8px;background:var(--bg-deep);font-family:var(--f-mono);font-size:.68rem;letter-spacing:4px;color:var(--gold)}
 .saved-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .saved-form input{flex:1;min-width:200px;padding:12px 14px;border-radius:8px;border:1px solid rgba(240,165,0,.4);background:rgba(0,10,22,.7);color:var(--white);font-family:var(--f-body);font-size:1rem;outline:none}
@@ -630,11 +631,11 @@ HUB</h1>
     </div>
     <div class="recent" id="recent"><button type="button" id="recBtn" aria-expanded="false"><span class="lab">RECENT ADDRESSES</span><span class="cnt" id="recCnt">0</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button><div class="rbody"><ol class="saved-list" id="recList"></ol><p class="saved-empty" id="recEmpty">Addresses you dial appear here (last 10). Tap one to load it back onto the ring. Stored on this device only.</p></div></div>
     <div class="saved" id="savedBox">
-      <span class="legend">★ FAVOURITES</span>
+      <span class="legend">FAVOURITES</span>
       <div class="saved-form">
         <label class="sr-only" for="saveName">Name for this address</label>
         <input id="saveName" type="text" maxlength="40" autocomplete="off" placeholder="Name it (optional), e.g. Paradise planet, my base">
-        <button class="btn" id="dialSave" type="button">★ ADD TO FAVOURITES</button>
+        <button class="btn" id="dialSave" type="button">ADD TO FAVOURITES</button>
       </div>
       <ol class="saved-list" id="savedList"></ol>
       <p class="saved-empty" id="savedEmpty">Dial or roll an address you like, then add it to your favourites. Tap one to load it back onto the ring. Stored on this device only. Up to 50 addresses.</p>
@@ -696,6 +697,7 @@ HUB</h1>
     </div>
     <div class="mono" style="font-size:.8rem;letter-spacing:2px;color:var(--text-dim)" translate="no">BUILT BY ELEGRA1965 · TRAVELLER T672B774 · FRIEND CODE MGD8-C6PP-XKFGT</div>
     <div class="mono" style="font-size:.8rem;letter-spacing:2px;color:var(--text-dim)"><span>LIVE DATA:</span> <span translate="no"><a href="https://nmsalmanac.com" target="_blank" rel="noopener" style="color:var(--cyan)">NMS ALMANAC</a> · <a href="https://havenmap.online" target="_blank" rel="noopener" style="color:var(--cyan)">VOYAGER'S HAVEN</a> · <a href="https://galacticatlas.nomanssky.com" target="_blank" rel="noopener" style="color:var(--cyan)">GALACTIC ATLAS</a></span></div>
+    <div class="mono" style="font-size:.8rem;letter-spacing:2px;color:var(--text-dim)"><span>RARE PET DATA:</span> <span translate="no"><a href="https://xenodexnomanssky.fun" target="_blank" rel="noopener" style="color:var(--cyan)">XENODEX</a> · NMS COORDINATE EXCHANGE COMMUNITY</span></div>
     <p>A free, fan-made project inspired by the aesthetic of No Man's Sky. Not affiliated with, sponsored by, or endorsed by Hello Games.</p>
     <p>Visits, downloads and button use are counted anonymously with GoatCounter: no cookies, nothing that identifies you.</p>
   </div>

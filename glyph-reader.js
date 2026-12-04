@@ -541,7 +541,7 @@
       '<div class="gr-live-status" id="grLiveStatus">Starting camera…</div>' +
       '<div class="gr-zoom" id="grZoomRow"><span aria-hidden="true">&minus;</span><input type="range" id="grZoom" min="1" max="3" step="0.1" value="1" aria-label="Zoom"><span aria-hidden="true">+</span><b id="grZoomV" translate="no">1.0&times;</b></div>' +
       '<div class="gr-live-bar"><div class="gr-live-side">' +
-      '<button type="button" class="gr-lbtn" id="grTorch" aria-pressed="false" hidden><span aria-hidden="true">&#128294;</span><span>Torch</span></button>' +
+      '<button type="button" class="gr-lbtn" id="grTorch" aria-pressed="false" hidden><span><img class="ci" src="' + ICONS + 'ci-torch.webp?v=20261201" alt="Torch" width="20" height="20" style="filter:saturate(.8) brightness(.88)"></span><span>Torch</span></button>' +
       '<button type="button" class="gr-lbtn" id="grTimer" aria-pressed="false"><span><img class="ci" src="' + ICONS + 'ci-hourglass.webp?v=20261201" alt="Timer" width="20" height="20" style="filter:saturate(.8) brightness(.88)"></span><span>3s timer</span></button></div>' +
       '<button type="button" class="gr-shutter" id="grShutter" aria-label="Snap" title="Snap"><i></i></button>' +
       '<div class="gr-live-side gr-right"><button type="button" class="gr-lbtn" id="grLiveX"><span aria-hidden="true">&times;</span><span>Cancel</span></button></div></div></div></div>' +
@@ -681,7 +681,7 @@
         if (body.card) {
           var cb = pEl("button", null, "gr-btn gr-planet-card"); cb.type = "button";
           var ci = pEl("span", ""); ci.setAttribute("aria-hidden", "true"); var cim = document.createElement("img"); cim.src = (CFG.cameraIcon || "/nms-ci/ci-camera.webp") + "?v=20261120"; cim.alt = ""; cim.width = 18; cim.height = 18; cim.style.cssText = "width:18px;height:18px;vertical-align:middle;margin-right:6px"; ci.appendChild(cim);
-          cb.appendChild(ci); cb.appendChild(pEl("span", "Planet card"));
+          cb.appendChild(ci); cb.appendChild(pEl("span", "Share planet card"));
           cb.addEventListener("click", function () {
             if (navigator.share) { navigator.share({ title: name || "Planet", text: (name || "Planet") + " · " + hex, url: body.card }).catch(function () {}); }
             else window.open(body.card, "_blank", "noopener");

@@ -59,7 +59,7 @@
         '<p class="fb-err" id="fbErr" role="alert" hidden></p>' +
         '<button type="submit" class="fb-send" id="fbSend" disabled>SEND</button>' +
       '</form>' +
-      '<div class="fb-done" id="fbDone" hidden><div class="tick" aria-hidden="true">✓</div><h3>TRANSMISSION RECEIVED</h3>' +
+      '<div class="fb-done" id="fbDone" hidden><div class="tick" aria-hidden="true"><img src="assets/fb-ico-tick.webp?v=20261201" srcset="assets/fb-ico-tick@2x.webp?v=20261201 2x" alt="Sent" width="56" height="56"></div><h3>TRANSMISSION RECEIVED</h3>' +
         '<p class="fb-note">Thanks, traveller. Your feedback has been sent.</p>' +
         '<div class="row"><button type="button" class="btn" id="fbAgain">SEND ANOTHER</button><button type="button" class="btn" id="fbDoneClose">CLOSE</button></div></div>' +
       '<div class="fb-done" id="fbSlow" hidden><div class="tick" aria-hidden="true">…</div><h3>SIGNAL QUEUED</h3>' +
@@ -78,7 +78,7 @@
     i.type = 'checkbox'; i.name = 'fbTool'; i.value = x[0]; l.appendChild(i); l.appendChild(s); $('fbTools').appendChild(l);
   });
   for (var k = 1; k <= 5; k++) {
-    var sb = el('button', null, '★'); sb.type = 'button'; sb.dataset.s = k; sb.setAttribute('aria-label', k + (k === 1 ? ' star' : ' stars')); sb.setAttribute('aria-pressed', 'false');
+    var sb = el('button'); sb.innerHTML = '<img src="assets/fb-ico-star.webp?v=20261201" srcset="assets/fb-ico-star@2x.webp?v=20261201 2x" alt="Star" width="28" height="28">'; sb.type = 'button'; sb.dataset.s = k; sb.setAttribute('aria-label', k + (k === 1 ? ' star' : ' stars')); sb.setAttribute('aria-pressed', 'false');
     $('fbStars').appendChild(sb);
   }
 
