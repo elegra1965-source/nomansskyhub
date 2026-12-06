@@ -43,8 +43,8 @@ import { createHmac, createHash, randomBytes } from "node:crypto";
 const STORE = "feedback";
 const TYPES = ["review", "bug", "idea", "other"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // no whitespace, so no CR/LF can get into a header
-const TOOLS = ["hub", "map", "atlas", "weather", "translator", "theme"];
-const TOOL_NAME = { hub: "Hub", map: "Galactic Map", atlas: "ATLAS", weather: "Weather", translator: "Translator", theme: "Theme Pack" };
+const TOOLS = ["hub", "map", "atlas", "weather", "translator", "theme", "companion"];
+const TOOL_NAME = { hub: "Hub", map: "Galactic Map", atlas: "ATLAS", weather: "Weather", translator: "Translator", theme: "Theme Pack", companion: "Companion" };
 const MAX_PER_HOUR = 5;
 const SITE = "https://nomansskyhub.app";
 const FN = SITE + "/.netlify/functions/feedback";
