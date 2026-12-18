@@ -705,7 +705,7 @@ HUB</h1>
     </div>
     <div class="mono" style="font-size:.8rem;letter-spacing:2px;color:var(--text-dim)" translate="no">BUILT BY ELEGRA1965 · TRAVELLER T672B774 · FRIEND CODE MGD8-C6PP-XKFGT</div>
     <div class="mono" style="font-size:.8rem;letter-spacing:2px;color:var(--text-dim)"><span>LIVE DATA:</span> <span translate="no"><a href="https://nmsalmanac.com" target="_blank" rel="noopener" style="color:var(--cyan)">NMS ALMANAC</a> · <a href="https://havenmap.online" target="_blank" rel="noopener" style="color:var(--cyan)">VOYAGER'S HAVEN</a> · <a href="https://galacticatlas.nomanssky.com" target="_blank" rel="noopener" style="color:var(--cyan)">GALACTIC ATLAS</a></span></div>
-    <div class="mono" style="font-size:.8rem;letter-spacing:2px;color:var(--text-dim)"><span>RARE PET DATA:</span> <span translate="no"><a href="https://xenodexnomanssky.fun" target="_blank" rel="noopener" style="color:var(--cyan)">XENODEX</a> · NMS COORDINATE EXCHANGE COMMUNITY</span></div>
+    <div class="mono" style="font-size:.8rem;letter-spacing:2px;color:var(--text-dim)"><span>RARE PET DATA:</span> <span translate="no"><a href="https://xenodexnomanssky.fun/?ref=nmshub-map" target="_blank" rel="noopener" style="color:var(--cyan)">XENODEX</a> · NMS COORDINATE EXCHANGE COMMUNITY</span></div>
     <p>A free, fan-made project inspired by the aesthetic of No Man's Sky. Not affiliated with, sponsored by, or endorsed by Hello Games.</p>
     <p>Visits, downloads and button use are counted anonymously with GoatCounter: no cookies, nothing that identifies you.</p>
   </div>
@@ -1073,7 +1073,7 @@ HUB</h1>
       el.textContent='';el.appendChild(document.createTextNode(T(here?'Pet here:':'Pet in this system:')+' '));
       /* pets that share a name show once with a count (x2), linked to the first card */
       var seen={},rows=[];pets.forEach(function(p){var t=p[1]||(PETD.t[p[2]]+' #'+p[0]);if(seen[t])seen[t].n++;else{seen[t]={p:p,t:t,n:1};rows.push(seen[t]);}});
-      rows.slice(0,3).forEach(function(o,i){if(i)el.appendChild(document.createTextNode(', '));var a=document.createElement('a');a.textContent=o.t;a.href='https://xenodexnomanssky.fun/?tab=pets&id='+o.p[0];a.target='_blank';a.rel='noopener';el.appendChild(a);if(o.n>1)el.appendChild(document.createTextNode(' \u00d7'+o.n));});
+      rows.slice(0,3).forEach(function(o,i){if(i)el.appendChild(document.createTextNode(', '));var a=document.createElement('a');a.textContent=o.t;a.href='https://xenodexnomanssky.fun/?tab=pets&id='+o.p[0]+'&ref=nmshub-map';a.target='_blank';a.rel='noopener';el.appendChild(a);if(o.n>1)el.appendChild(document.createTextNode(' \u00d7'+o.n));});
       if(rows.length>3)el.appendChild(document.createTextNode(' +'+(rows.length-3)));
       el.appendChild(document.createTextNode(' · Xenodex'));el.hidden=false;
     }
@@ -1415,7 +1415,7 @@ HUB</h1>
       set(false);if(window.NMSDial){window.NMSDial.load(hex,g);if(window.NMSDial.autoMap)window.NMSDial.autoMap();}
       var small=window.innerWidth<760;document.querySelector(small?'.ring-wrap':'#dialer').scrollIntoView({behavior:'smooth',block:small?'center':'start'});
     }};
-    var s=document.createElement('script');s.src='glyph-reader.js?v=20261204c';document.body.appendChild(s);
+    var s=document.createElement('script');s.src='glyph-reader.js?v=20261218b';document.body.appendChild(s);
   }
   function set(scan,fromHash){
     grid.style.display=scan?'none':'';pane.hidden=!scan;
