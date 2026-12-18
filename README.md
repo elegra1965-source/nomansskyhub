@@ -31,12 +31,15 @@ The front door to a family of free, fan-made *No Man's Sky* tools. One cinematic
 - **Seven nodes, one network.** Image cards for every tool in the family (see below).
 - **Portal dialer.** Enter or tap a 12-glyph portal address, pick any of the 256 galaxies, and jump straight to that system on the Galactic Map. You can also type or paste the hex address straight into the **Hex code** box: each digit fills the next glyph.
 - **Scan it.** The Dialer has a Dial it / Scan it switch. Drop one or many screenshots of portal glyphs and the Hub reads every address on your device (nothing is uploaded), shows the planet from NMS Almanac, and lets you copy the list, save it as a CSV, or send any address to the glyph ring with Dial it.
+- **Rare pet.** One tap on the Dialer's **Rare pet** button dials the address of a random rare pet (pet list from Xenodex) and shows the **Pet here** line, so you can be surprised without knowing an address. **Show on map** jumps to the pet's planet, and the **Find a pet** link opens the Rare pets finder on the Galactic Map.
 
 <img src="screenshots/18-scan-it-results.jpg" alt="The Scan it tab on a phone: three screenshots read, each row showing the hex address, the portal glyphs, the galaxy, the planet from NMS Almanac and Check, Map and Dial it buttons" width="300">
 
 <img src="screenshots/19-open-the-portal-countdown.jpg" alt="The Dialer after a scan: a gold countdown bar reading Opening the Galactic Map in 2 with a Stay here button, above the portal ring" width="300">
 
 <img src="screenshots/20-scan-open-the-portal.jpg" alt="A scanned address on a phone: the planet from NMS Almanac, the Xenodex pet line, the glyphs, Open on Galactic Map, and a gold Open the portal button beside Copy hex and Clear" width="300">
+
+<img src="screenshots/21-dialer-rare-pet.jpg" alt="The Dialer buttons on a phone: Random and Rare pet side by side, Copy code and Share link, Clear, Show on map, and a Find a pet link" width="300">
 
 - **Speak like the Atlas.** A built-in NMS alphabet translator.
 - **Expedition milestones & tips.** Under the live expedition card, every milestone of the current expedition by phase — what to do, hints and rewards — read live from the No Man's Sky Wiki.
