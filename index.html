@@ -1071,8 +1071,10 @@ HUB</h1>
       if(!pets.length){el.hidden=true;return;}
       var here=pets.some(function(p){return String(p[4]).toUpperCase()===c;});
       el.textContent='';el.appendChild(document.createTextNode(T(here?'Pet here:':'Pet in this system:')+' '));
-      pets.slice(0,3).forEach(function(p,i){if(i)el.appendChild(document.createTextNode(', '));var a=document.createElement('a');a.textContent=p[1]||(PETD.t[p[2]]+' #'+p[0]);a.href='https://xenodexnomanssky.fun/?tab=pets&id='+p[0];a.target='_blank';a.rel='noopener';el.appendChild(a);});
-      if(pets.length>3)el.appendChild(document.createTextNode(' +'+(pets.length-3)));
+      /* pets that share a name show once with a count (x2), linked to the first card */
+      var seen={},rows=[];pets.forEach(function(p){var t=p[1]||(PETD.t[p[2]]+' #'+p[0]);if(seen[t])seen[t].n++;else{seen[t]={p:p,t:t,n:1};rows.push(seen[t]);}});
+      rows.slice(0,3).forEach(function(o,i){if(i)el.appendChild(document.createTextNode(', '));var a=document.createElement('a');a.textContent=o.t;a.href='https://xenodexnomanssky.fun/?tab=pets&id='+o.p[0];a.target='_blank';a.rel='noopener';el.appendChild(a);if(o.n>1)el.appendChild(document.createTextNode(' \u00d7'+o.n));});
+      if(rows.length>3)el.appendChild(document.createTextNode(' +'+(rows.length-3)));
       el.appendChild(document.createTextNode(' · Xenodex'));el.hidden=false;
     }
     /* 2026-10-24 (Tony): type or paste the hex, like the Translator. Each digit fills the next glyph;
