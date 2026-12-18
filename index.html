@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>No Man's Sky Hub | Free Tools: Atlas AI, Map &amp; Portal Dialer</title>
 <script src="/calm.js?v=3"></script>
-<script src="/lang.js?v=15"></script>
+<script src="/lang.js?v=16"></script>
 <script src="/nms-update.js?v=5" defer></script>
 <script src="/nms-events.js?v=20261123" defer></script>
 <script src="/nms-expedition.js?v=20261125"></script>
@@ -342,6 +342,8 @@ img{max-width:100%}
 .dial-btns .btn{padding:12px 6px;font-size:.64rem;text-align:center}
 .dial-btns #dialPet{grid-column:1/-1;text-align:center;font-size:.9rem;color:var(--text-dim);line-height:1.5}.dial-btns #dialPet a{color:var(--cyan);text-decoration:none}.dial-btns #dialPet a:hover{text-decoration:underline}
 .dial-btns #dialMap{grid-column:1/-1;padding:15px 10px;font-size:.74rem}
+.dial-btns #dialClear{grid-column:1/-1}.dial-btns .ci{width:18px;height:18px}
+.dial-btns .pet-find{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:36px;font-family:var(--f-display);font-size:.7rem;letter-spacing:1.5px;color:var(--cyan);text-decoration:none}.dial-btns .pet-find:hover{text-decoration:underline}
 /* dialer v6 look (2026-11-07, Tony): bigger 6x2 glyph address with a white pop on each pick, smaller hex box, glyphs flash white on the ring, portal burst flare sits above the stones */
 .slots{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:20px 14px 14px}
 .slot{position:relative;border-radius:8px;border-color:rgba(0,229,255,.3)}
@@ -627,10 +629,12 @@ HUB</h1>
     <div class="dial-btns">
       <div class="pet-note" id="dialPet" hidden></div>
       <button class="btn" id="dialRandom" type="button">RANDOM</button>
+      <button class="btn" id="dialRarePet" type="button"><img class="ci" src="assets/crystal/ci-pet.webp?v=20261218" alt="Rare pet" width="18" height="18">RARE PET</button>
       <button class="btn" id="dialCopy" type="button">COPY CODE</button>
       <button class="btn" id="dialShare" type="button">SHARE LINK</button>
       <button class="btn btn-ghost" id="dialClear" type="button">CLEAR</button>
       <a class="btn btn-primary" id="dialMap" href="https://map.nomansskyhub.app/" target="_blank" rel="noopener">SHOW ON MAP →</a>
+      <a class="pet-find" id="dialPetFind" href="https://map.nomansskyhub.app/?pets=1" target="_blank" rel="noopener">Find a pet →</a>
     </div>
     <div class="recent" id="recent"><button type="button" id="recBtn" aria-expanded="false"><span class="lab">RECENT ADDRESSES</span><span class="cnt" id="recCnt">0</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button><div class="rbody"><ol class="saved-list" id="recList"></ol><p class="saved-empty" id="recEmpty">Addresses you dial appear here (last 10). Tap one to load it back onto the ring. Stored on this device only.</p></div></div>
     <div class="saved" id="savedBox">
@@ -1088,12 +1092,12 @@ HUB</h1>
       var qs=q.toString();
       try{history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));}catch(e){}
     }
-    var MAP='https://map.nomansskyhub.app/';
+    var MAP='https://map.nomansskyhub.app/',petPick='';
     /* the ring keeps spinning fast while the portal is open; it stops when the traveller opens the Map or clears the glyphs */
     $('dialMap').addEventListener('click',function(){if(addr.length===12)ring.classList.add('halt');});
     function syncMapLink(){
       /* the Galactic Map's existing hand-off: ?arrival=1&addr=<12 hex>&galaxy=<0-255> jumps straight there on load */
-      $('dialMap').href=addr.length===12?MAP+'?arrival=1&addr='+code()+'&galaxy='+gi:MAP;
+      $('dialMap').href=addr.length===12?MAP+'?arrival=1&addr='+code()+'&galaxy='+gi+(petPick===code()+':'+gi?'&enter=1':''):MAP;
     }
     render();
     $('dialRandom').addEventListener('click',function(){
@@ -1102,6 +1106,16 @@ HUB</h1>
       addr=[1+Math.floor(Math.random()*6),(sys>>8)&15,(sys>>4)&15,sys&15];
       for(var i=4;i<12;i++)addr.push(Math.floor(Math.random()*16));
       wasDone=false;render();});
+    /* Rare pet: dials a random pet that has a full address (Xenodex list, nms-pets.json); the 'Pet here' line then names it */
+    $('dialRarePet').addEventListener('click',function(){
+      petsLoad().then(function(j){
+        if(!j||!window.NMSDial)return;
+        var cur=addr.length===12?code():'';
+        var list=j.p.filter(function(p){return /^[0-9A-F]{12}$/i.test(String(p[4]))&&String(p[4]).toUpperCase()!==cur;});
+        if(!list.length)return;
+        var p=list[Math.floor(Math.random()*list.length)],hex=String(p[4]).toUpperCase(),g=Number(p[3]);
+        petPick=hex+':'+g;window.NMSDial.load(hex,g);
+      });});
     $('dialClear').addEventListener('click',function(){addr=[];render();});
     function code(){return addr.map(function(n){return HEX.charAt(n);}).join('');}
 
@@ -1353,7 +1367,7 @@ HUB</h1>
     s.setAttribute('data-goatcounter','https://'+GC_CODE+'.goatcounter.com/count');document.head.appendChild(s);
     function ev(path,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title,event:true});}catch(e){}}
     document.querySelectorAll('[data-node]').forEach(function(c){c.addEventListener('click',function(){ev('node/'+c.getAttribute('data-node').toLowerCase().replace(/\s+/g,'-'),'Opened '+c.getAttribute('data-node'));});});
-    ['dialRandom','dialCopy','dialShare','dialMap','dialSave'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){ev('dialer/'+id.slice(4).toLowerCase(),'Dialer '+id.slice(4));});});
+    ['dialRandom','dialRarePet','dialCopy','dialShare','dialMap','dialPetFind','dialSave'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){ev('dialer/'+id.slice(4).toLowerCase(),'Dialer '+id.slice(4));});});
   })();
   /* 2026-11-09 THE ATLAS IS LISTENING poll: one tap per browser (localStorage nmsPollWallpapers, holds only yes/no), counted as a GoatCounter event idea/player-wallpapers-yes|no. No server, nothing sent except the anonymous event. */
   (function(){
