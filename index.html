@@ -442,6 +442,7 @@ footer .atlas-poll .ap-btns .btn{padding:9px 14px;font-size:.62rem;font-weight:4
 .tour-tabs{display:flex;gap:6px}
 .tour-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--text-dim);font-family:var(--f-mono);font-size:.68rem;letter-spacing:2px;padding:8px 0;cursor:pointer}
 .tour-tabs button[aria-selected="true"]{color:var(--cyan);border-color:var(--cyan)}
+#tourDlg.wide #tourBox{max-width:min(980px,100%)}#tourDlg.wide #tourVid{aspect-ratio:16/9}
 #tourVid{display:block;width:100%;aspect-ratio:9/16;max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);background:#000;border-radius:6px;object-fit:contain}
 .tour-dl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-family:var(--f-mono);font-size:.62rem;letter-spacing:2px;color:var(--text-dim)}
 .tour-dl a{color:var(--cyan);text-decoration:none;border:1px solid var(--border-soft);border-radius:4px;padding:6px 9px}
@@ -719,10 +720,10 @@ HUB</h1>
     <div class="tour-tabs" role="tablist">
       <button type="button" role="tab" aria-selected="true" data-v="assets/nms-hub-teaser-30s.mp4">TEASER</button>
       <button type="button" role="tab" aria-selected="false" data-v="assets/nms-hub-portal-dialer-clip.mp4">CLIP</button>
-      <button type="button" role="tab" aria-selected="false" data-v="assets/nms-hub-tour.mp4">FULL TOUR</button>
+      <button type="button" role="tab" aria-selected="false" data-v="assets/nms-hub-promo.mp4" data-wide="1">FULL TOUR</button>
     </div>
     <video id="tourVid" controls playsinline preload="none" poster="assets/anomaly-poster.jpg"></video>
-    <div class="tour-dl"><span>FREE FOR CREATORS:</span><a id="tourDl" href="assets/nms-hub-teaser-30s.mp4" download>THIS VIDEO</a><a href="assets/nms-hub-creator-pack.zip" download title="Creator pack: 19 clean 16:9 clips of every tool (1920x1080, 5-10 s, no text, no audio), free to use (60 MB)"><img class="ci" src="assets/crystal/ci-install.webp?v=20261201" alt="Download" width="16" height="16" style="vertical-align:-3px;margin-right:6px;filter:saturate(.8) brightness(.88)">CREATOR PACK</a><a href="assets/nms-hub-tour-shotlist.txt" target="_blank" rel="noopener" title="Timestamps for every scene in the full tour, so you can find the clip you need">☰ SHOT LIST</a></div>
+    <div class="tour-dl"><span>FREE FOR CREATORS:</span><a id="tourDl" href="assets/nms-hub-teaser-30s.mp4" download>THIS VIDEO</a><a href="assets/nms-hub-creator-pack.zip" download title="Creator pack: 19 clean 16:9 clips of every tool (1920x1080, 5-10 s, no text, no audio), free to use (60 MB)"><img class="ci" src="assets/crystal/ci-install.webp?v=20261201" alt="Download" width="16" height="16" style="vertical-align:-3px;margin-right:6px;filter:saturate(.8) brightness(.88)">CREATOR PACK</a></div>
   </div>
 </div>
 <script>
@@ -733,7 +734,7 @@ HUB</h1>
       openBtn=document.getElementById('tourOpen'),tabs=dlg.querySelectorAll('.tour-tabs button'),pushed=false,scrollY=0;
   if(!openBtn)return;
   function pick(b,play){
-    tabs.forEach(function(t){t.setAttribute('aria-selected',String(t===b));});
+    tabs.forEach(function(t){t.setAttribute('aria-selected',String(t===b));});dlg.classList.toggle('wide',b.hasAttribute('data-wide'));
     vid.src=b.getAttribute('data-v');dl.href=b.getAttribute('data-v');
     if(play){var p=vid.play();if(p&&p.catch)p.catch(function(){});}
   }
